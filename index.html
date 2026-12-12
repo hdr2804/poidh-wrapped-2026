@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>poidh Wrapped 2026 — your year in proof</title>
+<meta name="description" content="Type any wallet or ENS name and get its poidh year in review for 2026: bounties posted and funded, claims submitted and won, ETH in and out. Real data, read-only, no sign-up.">
+<meta property="og:title" content="poidh Wrapped 2026 — your year in proof">
+<meta property="og:description" content="Bounties, claims, wins and ETH — your whole poidh 2026 as animated story slides plus a shareable card. Built for poidh bounty #1592.">
+<meta property="og:image" content="https://hdr2804.github.io/poidh-wrapped-2026/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="poidh Wrapped 2026 — your year in proof">
+<meta name="twitter:description" content="Your poidh 2026 as story slides + a shareable card. Built for poidh bounty #1592.">
+<meta name="twitter:image" content="https://hdr2804.github.io/poidh-wrapped-2026/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2312072e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0618;--panel:#17102e;--panel2:#1f1540;--ink:#f5f1ff;--mut:#b9aee0;--acc:#ff4ecd;--acc2:#ffb020;--acc3:#2ee6a8;--acc4:#4cc9ff;--line:#33265e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,#3b1470 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#5c0f4d 0,transparent 55%),var(--bg);color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc4)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.02em}
+.logo span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut);text-decoration:none;background:rgba(23,16,46,.7)}
+.pill:hover{color:var(--ink);border-color:var(--acc)}
+.hero{text-align:center;padding:44px 0 8px}
+.hero h1{font-size:clamp(40px,8vw,76px);line-height:.98;margin:0 0 14px;letter-spacing:-.03em;font-weight:950}
+.hero h1 .g{background:linear-gradient(92deg,var(--acc) 0,var(--acc2) 45%,var(--acc3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(15px,2.4vw,19px);max-width:640px;margin:0 auto}
+.search{margin:28px auto 0;max-width:720px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.search .row{display:flex;gap:10px}
+.search input{flex:1;min-width:0;background:#0e0822;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:14px 14px;font-size:16px;outline:none}
+.search input:focus{border-color:var(--acc)}
+.btn{background:linear-gradient(92deg,var(--acc),#ff7a3d);color:#fff;border:0;border-radius:12px;padding:14px 20px;font-size:16px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.chips small{color:var(--mut)}
+.chip{background:#0e0822;border:1px dashed var(--line);color:var(--mut);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip:hover{color:var(--ink);border-color:var(--acc3)}
+.compareRow{margin-top:12px;display:none;gap:10px}
+.compareRow.open{display:flex}
+.err{color:#ff8fa3;margin-top:12px;font-size:14px;display:none}
+.loading{display:none;text-align:center;color:var(--mut);padding:26px 0;font-size:15px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* story */
+#story{display:none;margin:34px auto 0;max-width:480px}
+.phone{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:9/14.5;max-height:78vh;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.slide{position:absolute;inset:0;padding:56px 28px 34px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(26px) scale(.985);transition:opacity .45s ease,transform .45s ease;pointer-events:none;overflow:hidden}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:float 7s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(-14px) rotate(0)}to{transform:translateY(16px) rotate(24deg)}}
+.slide>*{position:relative;z-index:1}
+.kick{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.big{font-size:clamp(56px,15vw,92px);font-weight:950;line-height:.95;letter-spacing:-.03em;margin:10px 0}
+.big.eth{font-size:clamp(40px,11vw,64px)}
+.sub{font-size:19px;line-height:1.45;font-weight:600;max-width:20em}
+.mini{font-size:14px;opacity:.88;line-height:1.5;margin-top:12px;max-width:24em}
+.pfp{width:84px;height:84px;border-radius:50%;border:4px solid rgba(255,255,255,.85);object-fit:cover;background:rgba(0,0,0,.25)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:130px;margin-top:18px}
+.bars .bar{flex:1;background:rgba(255,255,255,.92);border-radius:6px 6px 2px 2px;min-height:3px;position:relative;transition:height .7s cubic-bezier(.2,.9,.3,1.2)}
+.bars .bar.win{background:var(--acc2)}
+.barlab{display:flex;gap:5px;margin-top:6px}
+.barlab span{flex:1;text-align:center;font-size:10px;font-weight:700;opacity:.85}
+.proofimg{width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.8);margin-top:14px;background:rgba(0,0,0,.3)}
+.progress{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:5px;z-index:5}
+.progress i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.progress i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.progress i.done b{transform:scaleX(1)}
+.storynav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.storynav .hint{color:var(--mut);font-size:13px}
+/* dashboard */
+#dash{display:none;margin-top:44px}
+#dash h2{font-size:clamp(26px,4.5vw,38px);letter-spacing:-.02em;margin:0 0 6px}
+#dash .who{color:var(--mut);margin-bottom:20px;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat .n{font-size:34px;font-weight:950;letter-spacing:-.02em;line-height:1}
+.stat .l{color:var(--mut);font-size:13px;margin-top:7px;line-height:1.4}
+.stat .u{font-size:13px;color:var(--acc3);font-weight:700;margin-top:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+.card h3{margin:0 0 14px;font-size:18px}
+.months{display:flex;align-items:flex-end;gap:6px;height:150px}
+.months .m{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.months .fill{background:linear-gradient(180deg,var(--acc),#7b2ff7);border-radius:7px 7px 2px 2px;min-height:2px;position:relative}
+.months .fill .w{position:absolute;bottom:0;left:0;right:0;background:var(--acc2);border-radius:0 0 2px 2px}
+.mlab{display:flex;gap:6px;margin-top:7px}
+.mlab span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.chainrow{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.chainrow .name{width:110px;font-weight:700}
+.chainrow .track{flex:1;height:14px;background:#0e0822;border-radius:99px;overflow:hidden}
+.chainrow .fillb{height:100%;border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid rgba(51,38,94,.55);vertical-align:top}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800}
+.b-won{background:rgba(46,230,168,.16);color:var(--acc3)}
+.b-pending{background:rgba(255,176,32,.16);color:var(--acc2)}
+.b-lost{background:rgba(185,174,224,.14);color:var(--mut)}
+.sharebtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+canvas.cardpreview{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+footer{margin-top:56px;color:var(--mut);font-size:13.5px;line-height:1.65;border-top:1px solid var(--line);padding-top:22px}
+footer b{color:var(--ink)}
+.zero{text-align:center;padding:34px 10px}
+.zero .big2{font-size:52px}
+@media(max-width:560px){.search .row{flex-direction:column}.btn{width:100%}.phone{aspect-ratio:9/15.5}.chainrow .name{width:84px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">🎁 poidh <span>Wrapped 2026</span></div>
+  <div>
+    <a class="pill" href="https://poidh.xyz/base/bounty/1592" target="_blank" rel="noopener">Built for bounty #1592 ↗</a>
+    <a class="pill" href="https://github.com/hdr2804/poidh-wrapped-2026" target="_blank" rel="noopener">Open source ↗</a>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Your year in <span class="g">proof.</span></h1>
+  <p>Every bounty you posted, funded, claimed and won on poidh in 2026 — as story slides and a shareable card. Real onchain data, read-only. No sign-up, no wallet connection, nothing to sign, ever.</p>
+  <div class="search">
+    <div class="row">
+      <input id="addr" type="text" placeholder="Wallet address or ENS name — 0x… or name.eth" autocomplete="off" spellcheck="false">
+      <button class="btn" id="go">Wrap my 2026 🎁</button>
+    </div>
+    <div class="compareRow" id="compareRow">
+      <input id="addr2" type="text" placeholder="Second wallet to compare — 0x… or name.eth" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="chips">
+      <small>Try:</small>
+      <button class="chip" data-ex="0xD175f211eC6afb9a582ed67b8c2e650952acA82F">@hdr</button>
+      <button class="chip" data-ex="0x2481e29895b43e87e547a50fb0bb5aa1e70585eb">swiftbotlab</button>
+      <button class="chip" id="cmpToggle">⚖️ Compare two wallets</button>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="loading" id="loading"><span class="spin"></span><span id="loadmsg">Pulling real poidh data…</span></div>
+</section>
+
+<section id="story">
+  <div class="phone" id="phone">
+    <div class="progress" id="progress"></div>
+    <div id="slides"></div>
+  </div>
+  <div class="storynav">
+    <button class="btn ghost" id="prev">← Back</button>
+    <span class="hint">tap / swipe / arrow keys</span>
+    <button class="btn ghost" id="next">Next →</button>
+  </div>
+</section>
+
+<section id="dash"></section>
+
+<footer>
+  <p><b>How the numbers are counted.</b> Data comes live from poidh's public JSON
+  (<code>poidh.xyz/account/[address]/data</code>, plus <code>poidh.xyz/[chain]/bounty/[id]/data</code> for won-bounty amounts) — the same records that live onchain.
+  Only activity dated in <b>2026 (UTC)</b> on <b>Ethereum mainnet, Arbitrum and Base</b> counts.
+  Claims count by submission date; a win is a claim marked accepted. ETH earned is the full amount of each bounty whose accepted claim is yours;
+  ETH contributed is your recorded contribution to bounties created in 2026. Wei amounts are summed exactly with BigInt; USD uses the live CoinGecko ETH price when available.
+  This page is read-only: it never asks you to connect a wallet, sign anything, or share a key — and it never will.</p>
+  <p>Built for <a href="https://poidh.xyz/base/bounty/1592" target="_blank" rel="noopener">poidh bounty #1592 “Build poidh Wrapped 2026”</a> ·
+  code on <a href="https://github.com/hdr2804/poidh-wrapped-2026" target="_blank" rel="noopener">GitHub</a> (MIT) ·
+  data from <a href="https://poidh.xyz" target="_blank" rel="noopener">poidh.xyz</a></p>
+</footer>
+</div>
+
+<script>
+"use strict";
+const CHAINS={1:{name:"Ethereum",slug:"mainnet",color:"#8a9cff"},42161:{name:"Arbitrum",slug:"arbitrum",color:"#4cc9ff"},8453:{name:"Base",slug:"base",color:"#2ee6a8"}};
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"";
+let ethUsd=null, bountyCache=new Map(), current=null, compareData=null;
+
+function fmtEth(wei){ // BigInt wei -> trimmed ETH string
+  const neg=wei<0n; if(neg)wei=-wei;
+  const whole=wei/10n**18n, frac=(wei%10n**18n).toString().padStart(18,"0").replace(/0+$/,"").slice(0,6);
+  return (neg?"-":"")+whole.toString()+(frac?"."+frac:"");
+}
+function usd(wei){ if(!ethUsd)return ""; const v=Number(wei)/1e18*ethUsd; return "≈ $"+v.toLocaleString("en-US",{maximumFractionDigits:v<10?2:0}); }
+async function fetchJson(url){ const r=await fetch(url,{headers:{Accept:"application/json"}}); if(!r.ok)throw new Error("HTTP "+r.status+" for "+url); return r.json(); }
+async function resolveInput(raw){
+  raw=(raw||"").trim();
+  if(/^0x[0-9a-fA-F]{40}$/.test(raw)) return {address:raw.toLowerCase(),label:short(raw)};
+  if(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(raw)){
+    const d=await fetchJson("https://api.ensideas.com/ens/resolve/"+encodeURIComponent(raw.toLowerCase()));
+    if(d&&d.address) return {address:d.address.toLowerCase(),label:raw.toLowerCase()};
+    throw new Error("ENS name “"+raw+"” did not resolve to an address.");
+  }
+  throw new Error("That doesn't look like a wallet address (0x…) or an ENS name (name.eth).");
+}
+async function bountyAmount(chainSlug,id){
+  const key=chainSlug+"/"+id;
+  if(bountyCache.has(key))return bountyCache.get(key);
+  let out=null;
+  try{ const d=await fetchJson("https://poidh.xyz/"+chainSlug+"/bounty/"+id+"/data");
+       if((d.currency||"eth")==="eth"&&d.amount!=null) out=BigInt(d.amount); }catch(e){/* leave null */}
+  bountyCache.set(key,out); return out;
+}
+const in2026=ts=>{const d=new Date(Number(ts)*1000);return d.getUTCFullYear()===2026;};
+const monthOf=ts=>new Date(Number(ts)*1000).getUTCMonth();
+
+async function buildWrap(input){
+  const {address,label}=await resolveInput(input);
+  const data=await fetchJson("https://poidh.xyz/account/"+address+"/data");
+  const profile=data.profile||{};
+  const claims=(data.claims||[]).filter(c=>CHAINS[Number(c.chainId)]&&in2026(c.createdAt))
+    .sort((a,b)=>Number(a.createdAt)-Number(b.createdAt));
+  const won=claims.filter(c=>c.isAccepted);
+  const bounties=(data.bounties||[]).filter(b=>CHAINS[Number(b.chainId)]&&in2026(b.createdAt));
+  const created=bounties.filter(b=>b.relationship&&b.relationship.createdByProfile);
+  const funded=bounties.filter(b=>b.relationship&&b.relationship.fundedByProfile&&BigInt(b.relationship.contributionAmount||"0")>0n);
+  let contributed=0n;
+  for(const b of funded) if((b.currency||"eth")==="eth") contributed+=BigInt(b.relationship.contributionAmount||"0");
+  // earned: full amount of each won bounty (fetched per bounty, cached)
+  const wonAmounts=await Promise.all(won.map(c=>bountyAmount(c.chain,c.bounty.bountyId)));
+  let earned=0n, earnedKnown=0;
+  won.forEach((c,i)=>{c._amount=wonAmounts[i]; if(wonAmounts[i]!=null){earned+=wonAmounts[i];earnedKnown++;}});
+  const months=Array.from({length:12},()=>({claims:0,wins:0}));
+  claims.forEach(c=>{months[monthOf(c.createdAt)].claims++; if(c.isAccepted)months[monthOf(c.createdAt)].wins++;});
+  const busiest=months.reduce((bi,m,i)=>m.claims>months[bi].claims?i:bi,0);
+  const chainStats={}; Object.keys(CHAINS).forEach(k=>chainStats[k]={claims:0,wins:0});
+  claims.forEach(c=>{chainStats[c.chainId].claims++; if(c.isAccepted)chainStats[c.chainId].wins++;});
+  // longest winning streak among decided claims, chronological
+  let streak=0,bestStreak=0;
+  for(const c of claims){ if(c.claimStatus==="pending")continue; if(c.isAccepted){streak++;bestStreak=Math.max(bestStreak,streak);}else streak=0; }
+  const decided=claims.filter(c=>c.claimStatus!=="pending").length;
+  const biggestWin=won.filter(c=>c._amount!=null).sort((a,b)=>a._amount<b._amount?1:-1)[0]||won[0]||null;
+  const name=profile.farcasterHandle?"@"+profile.farcasterHandle:(profile.name||label);
+  return {address,label,name,profile,score:data.poidhScore,claims,won,created,funded,contributed,earned,earnedKnown,
+          months,busiest,chainStats,bestStreak,decided,biggestWin,
+          winRate:claims.length?won.length/claims.length:0};
+}
+
+/* ---------- slides ---------- */
+const GRADS=[
+ "linear-gradient(160deg,#ff4ecd,#7b2ff7 70%)",
+ "linear-gradient(160deg,#ffb020,#ff4e6d 75%)",
+ "linear-gradient(160deg,#00c2a8,#0077ff 80%)",
+ "linear-gradient(160deg,#7b2ff7,#12072e 85%)",
+ "linear-gradient(160deg,#ff7a3d,#d9046c 80%)",
+ "linear-gradient(160deg,#243bff,#00c2a8 85%)",
+ "linear-gradient(160deg,#12072e,#5c0f4d 60%,#ff4ecd 130%)"];
+let slideIdx=0,slideCount=0;
+function blobs(){let s="";const pos=[[72,6,120],[6,72,90],[82,78,60]];for(const[x,y,r]of pos)s+='<div class="blob" style="left:'+x+'%;top:'+y+'%;width:'+r+'px;height:'+r+'px;background:rgba(255,255,255,.35)"></div>';return s;}
+function slide(i,inner){return '<div class="slide" data-i="'+i+'" style="background:'+GRADS[i%GRADS.length]+'">'+blobs()+inner+"</div>";}
+function renderSlides(w){
+  const el=$("slides"); const S=[];
+  const pfp=w.profile.pfpUrl?'<img class="pfp" src="'+esc(w.profile.pfpUrl)+'" alt="" onerror="this.remove()">':"";
+  if(!w.claims.length&&!w.created.length&&!w.funded.length){
+    S.push(slide(0,pfp+'<div class="kick">poidh Wrapped 2026</div><div class="big" style="font-size:52px">A quiet year 🎁</div><p class="sub">'+esc(w.name)+' has no poidh activity in 2026 yet.</p><p class="mini">No bounties posted, none funded, no claims submitted on Ethereum, Arbitrum or Base this year. The year isn\'t over — one proof changes everything.</p>'));
+  }else{
+    S.push(slide(0,pfp+'<div class="kick">poidh Wrapped 2026</div><div class="big" style="font-size:clamp(38px,10vw,56px)">'+esc(w.name)+',<br>your year in proof 🎁</div><p class="sub">Tap through your 2026 on poidh.</p><p class="mini">'+esc(short(w.address))+(w.score!=null?" · poidh score "+w.score:"")+'</p>'));
+    const chainLine=Object.entries(w.chainStats).filter(([,v])=>v.claims).map(([k,v])=>CHAINS[k].name+" "+v.claims).join(" · ");
+    S.push(slide(1,'<div class="kick">You showed up</div><div class="big">'+w.claims.length+'</div><p class="sub">claims submitted in 2026'+(w.claims.length===1?"":"")+'.</p><p class="mini">'+esc(chainLine||"")+(w.created.length||w.funded.length?"<br>Plus "+w.created.length+" bount"+(w.created.length===1?"y":"ies")+" created and "+w.funded.length+" funded.":"")+'</p>'));
+    S.push(slide(2,'<div class="kick">And it paid off</div><div class="big">'+w.won.length+'</div><p class="sub">claim'+(w.won.length===1?"":"s")+' won — a '+(w.winRate*100).toFixed(w.winRate*100<10?1:0)+'% win rate.</p><p class="mini">'+(w.bestStreak>1?"Longest winning streak: "+w.bestStreak+" in a row 🔥":"Every win counts. "+w.decided+" of your claims have been decided so far.")+'</p>'));
+    S.push(slide(3,'<div class="kick">ETH in, ETH out</div><div class="big eth">+'+fmtEth(w.earned)+' ETH</div><p class="sub">earned from winning claims'+(ethUsd?" ("+usd(w.earned)+")":"")+'.</p><p class="mini">You contributed '+fmtEth(w.contributed)+' ETH'+(ethUsd?" ("+usd(w.contributed)+")":"")+' to bounties in 2026.'+(w.earnedKnown<w.won.length?" ("+(w.won.length-w.earnedKnown)+" win amount(s) couldn't be fetched.)":"")+'</p>'));
+    const max=Math.max(1,...w.months.map(m=>m.claims));
+    const bars=w.months.map(m=>'<div class="bar'+(m.wins?" win":"")+'" style="height:'+Math.max(3,m.claims/max*100)+'%" title="'+m.claims+' claims, '+m.wins+' wins"></div>').join("");
+    const labs=MONTHS.map(m=>"<span>"+m[0]+"</span>").join("");
+    S.push(slide(4,'<div class="kick">Your busiest month</div><div class="big" style="font-size:clamp(44px,12vw,72px)">'+MONTHS[w.busiest]+'</div><p class="sub">'+w.months[w.busiest].claims+' claims'+(w.months[w.busiest].wins?", "+w.months[w.busiest].wins+" of them won":"")+'.</p><div class="bars">'+bars+'</div><div class="barlab">'+labs+'</div><p class="mini">Gold = months with a win.</p>'));
+    if(w.biggestWin){
+      const bw=w.biggestWin;
+      S.push(slide(5,'<div class="kick">Standout moment ⭐</div><p class="sub" style="font-size:22px">“'+esc(bw.title)+'”</p>'+(bw.proofUri?'<img class="proofimg" src="'+esc(bw.proofUri)+'" alt="Winning proof" onerror="this.remove()">':"")+'<p class="mini">Won bounty #'+bw.bounty.bountyId+' on '+CHAINS[bw.chainId].name+(bw._amount!=null?" — "+fmtEth(bw._amount)+" ETH":"")+'.</p>'));
+    }
+    S.push(slide(6,'<div class="kick">That\'s a wrap 🎁</div><div class="big" style="font-size:clamp(34px,9vw,50px)">'+w.claims.length+' claims · '+w.won.length+' wins<br>+'+fmtEth(w.earned)+' ETH</div><p class="sub">'+esc(w.name)+' — poidh Wrapped 2026.</p><p class="mini">Scroll down for the full dashboard and your shareable card ↓</p>'));
+  }
+  el.innerHTML=S.join("");
+  slideCount=S.length; slideIdx=0;
+  $("progress").innerHTML=S.map(()=>"<i><b></b></i>").join("");
+  $("story").style.display="block";
+  showSlide(0);
+}
+function showSlide(i){
+  slideIdx=Math.max(0,Math.min(slideCount-1,i));
+  document.querySelectorAll(".slide").forEach(s=>s.classList.toggle("on",Number(s.dataset.i)===slideIdx));
+  document.querySelectorAll("#progress i").forEach((p,j)=>p.classList.toggle("done",j<=slideIdx));
+}
+$("phone").addEventListener("click",e=>{
+  const r=$("phone").getBoundingClientRect();
+  showSlide(slideIdx+((e.clientX-r.left)<r.width*0.35?-1:1));
+});
+let touchX=null;
+$("phone").addEventListener("touchstart",e=>touchX=e.touches[0].clientX,{passive:true});
+$("phone").addEventListener("touchend",e=>{ if(touchX==null)return; const dx=e.changedTouches[0].clientX-touchX; if(Math.abs(dx)>40)showSlide(slideIdx+(dx<0?1:-1)); touchX=null; },{passive:true});
+$("prev").onclick=()=>showSlide(slideIdx-1);
+$("next").onclick=()=>showSlide(slideIdx+1);
+document.addEventListener("keydown",e=>{ if($("story").style.display==="block"){ if(e.key==="ArrowRight")showSlide(slideIdx+1); if(e.key==="ArrowLeft")showSlide(slideIdx-1);} });
+
+/* ---------- dashboard ---------- */
+function stat(n,l,u){return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+'</div>'+(u?'<div class="u">'+u+'</div>':"")+"</div>";}
+function claimRow(c){
+  const badge=c.isAccepted?'<span class="badge b-won">🏆 won</span>':(c.claimStatus==="pending"?'<span class="badge b-pending">⏳ pending</span>':'<span class="badge b-lost">not selected</span>');
+  const d=new Date(Number(c.createdAt)*1000);
+  return "<tr><td>"+badge+'</td><td><a href="'+esc(c.bounty.url)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a><br><small style="color:var(--mut)">claim #'+c.claimId+" · bounty #"+c.bounty.bountyId+" “"+esc(c.bounty.title)+"”</small></td><td>"+CHAINS[c.chainId].name+"</td><td>"+MONTHS[d.getUTCMonth()]+" "+d.getUTCDate()+"</td><td>"+(c._amount!=null?fmtEth(c._amount)+" ETH":"")+"</td></tr>";
+}
+function renderDash(w,cmp){
+  const max=Math.max(1,...w.months.map(m=>m.claims));
+  const months=w.months.map(m=>'<div class="m"><div class="fill" style="height:'+Math.max(2,m.claims/max*100)+'%" title="'+m.claims+' claims, '+m.wins+' wins">'+(m.wins&&m.claims?'<div class="w" style="height:'+(m.wins/m.claims*100)+'%"></div>':"")+"</div></div>").join("");
+  const chainRows=Object.entries(w.chainStats).map(([k,v])=>{
+    const pct=w.claims.length?v.claims/w.claims.length*100:0;
+    return '<div class="chainrow"><div class="name">'+CHAINS[k].name+'</div><div class="track"><div class="fillb" style="width:'+pct+"%;background:"+CHAINS[k].color+'"></div></div><div>'+v.claims+" claims · "+v.wins+" wins</div></div>";
+  }).join("");
+  const bountyRows=[...w.created.map(b=>({b,role:"created"})),...w.funded.filter(b=>!w.created.includes(b)).map(b=>({b,role:"funded"}))]
+    .map(({b,role})=>"<tr><td>"+role+'</td><td><a href="'+esc(b.url)+'" target="_blank" rel="noopener">'+esc(b.title)+"</a><br><small style=\"color:var(--mut)\">bounty #"+b.bountyId+"</small></td><td>"+CHAINS[b.chainId].name+"</td><td>"+fmtEth(BigInt(b.relationship.contributionAmount||"0"))+" ETH</td></tr>").join("");
+  let cmpHtml="";
+  if(cmp){
+    const row=(l,a,b)=>"<tr><td>"+l+"</td><td><b>"+a+"</b></td><td><b>"+b+"</b></td></tr>";
+    cmpHtml='<div class="card"><h3>⚖️ Head to head</h3><table><tr><th></th><th>'+esc(w.name)+"</th><th>"+esc(cmp.name)+"</th></tr>"
+      +row("Claims submitted",w.claims.length,cmp.claims.length)
+      +row("Claims won",w.won.length,cmp.won.length)
+      +row("Win rate",(w.winRate*100).toFixed(1)+"%",(cmp.winRate*100).toFixed(1)+"%")
+      +row("ETH earned",fmtEth(w.earned),fmtEth(cmp.earned))
+      +row("ETH contributed",fmtEth(w.contributed),fmtEth(cmp.contributed))
+      +row("Bounties created",w.created.length,cmp.created.length)
+      +row("Longest win streak",w.bestStreak,cmp.bestStreak)
+      +"</table></div>";
+  }
+  $("dash").innerHTML=
+    "<h2>"+esc(w.name)+" — the full 2026 dashboard</h2>"
+    +'<div class="who">'+esc(w.address)+' · <a href="https://poidh.xyz/account/'+w.address+'" target="_blank" rel="noopener">poidh profile ↗</a>'+(ethUsd?" · ETH $"+ethUsd.toLocaleString("en-US",{maximumFractionDigits:0})+" (CoinGecko)":"")+"</div>"
+    +'<div class="grid">'
+    +stat(w.created.length,"bounties created")
+    +stat(w.funded.length,"bounties funded")
+    +stat(w.claims.length,"claims submitted")
+    +stat(w.won.length,"claims won 🏆",(w.winRate*100).toFixed(1)+"% win rate")
+    +stat(fmtEth(w.earned),"ETH earned",usd(w.earned))
+    +stat(fmtEth(w.contributed),"ETH contributed",usd(w.contributed))
+    +stat(MONTHS[w.busiest],"busiest month",w.months[w.busiest].claims+" claims")
+    +stat(w.bestStreak,"longest win streak 🔥")
+    +"</div>"
+    +cmpHtml
+    +'<div class="card"><h3>📅 Claims by month <small style="color:var(--mut)">(gold = wins)</small></h3><div class="months">'+months+'</div><div class="mlab">'+MONTHS.map(m=>"<span>"+m+"</span>").join("")+"</div></div>"
+    +'<div class="card"><h3>⛓️ By chain</h3>'+chainRows+"</div>"
+    +(bountyRows?'<div class="card"><h3>🎯 Bounties created &amp; funded</h3><table><tr><th>Role</th><th>Bounty</th><th>Chain</th><th>Your ETH</th></tr>'+bountyRows+"</table></div>":"")
+    +'<div class="card"><h3>🧾 Every 2026 claim ('+w.claims.length+')</h3>'
+    +(w.claims.length?'<div style="overflow-x:auto"><table><tr><th>Status</th><th>Claim</th><th>Chain</th><th>Date (UTC)</th><th>Won</th></tr>'
+      +[...w.claims].sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).map(claimRow).join("")+"</table></div>"
+      :'<div class="zero"><div class="big2">🎁</div><p>No claims in 2026 yet. <a href="https://poidh.xyz" target="_blank" rel="noopener">Find a bounty on poidh ↗</a> and change that.</p></div>')
+    +"</div>"
+    +'<div class="card"><h3>🖼️ Your shareable card</h3><canvas class="cardpreview" id="cardCanvas" width="1200" height="675"></canvas>'
+    +'<div class="sharebtns"><button class="btn" id="dlWide">Download 1200×675 (X / Farcaster)</button>'
+    +'<button class="btn ghost" id="dlStory">Download 1080×1350 (story)</button>'
+    +'<button class="btn ghost" id="shareBtn">Share…</button></div></div>';
+  $("dash").style.display="block";
+  drawCard($("cardCanvas"),w,1200,675);
+  $("dlWide").onclick=()=>downloadCard(w,1200,675,"poidh-wrapped-2026.png");
+  $("dlStory").onclick=()=>downloadCard(w,1080,1350,"poidh-wrapped-2026-story.png");
+  $("shareBtn").onclick=async()=>{
+    const text="my poidh wrapped 2026 🎁 "+w.claims.length+" claims, "+w.won.length+" wins, +"+fmtEth(w.earned)+" ETH earned. get yours:";
+    const url=location.origin+location.pathname+"?address="+w.address;
+    try{
+      const blob=await cardBlob(w,1200,675);
+      const file=new File([blob],"poidh-wrapped-2026.png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+" "+url});return;}
+    }catch(e){/* fall through */}
+    window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url),"_blank");
+  };
+}
+
+/* ---------- share card ---------- */
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawCard(cv,w,W,H){
+  cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
+  const g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,"#ff4ecd");g.addColorStop(.45,"#7b2ff7");g.addColorStop(1,"#12072e");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.globalAlpha=.28;ctx.fillStyle="#fff";
+  [[.85,.12,150],[.08,.85,110],[.92,.88,70]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(W*x,H*y,r*(W/1200),0,7);ctx.fill();});
+  ctx.globalAlpha=1;ctx.fillStyle="#fff";ctx.textBaseline="top";
+  const pad=W*0.07, story=H>W;
+  ctx.font="800 "+(W*0.026)+"px system-ui,sans-serif";
+  ctx.fillText("🎁 POIDH WRAPPED 2026",pad,H*0.07);
+  ctx.font="950 "+(W*(story?0.085:0.062))+"px system-ui,sans-serif";
+  ctx.fillText(w.name,pad,H*0.07+W*0.045,W-pad*2);
+  ctx.font="600 "+(W*0.026)+"px system-ui,sans-serif";ctx.globalAlpha=.9;
+  ctx.fillText(short(w.address)+" · your year in proof",pad,H*0.07+W*(story?0.15:0.125));
+  ctx.globalAlpha=1;
+  const stats=[[String(w.claims.length),"claims submitted"],[String(w.won.length),"claims won 🏆"],
+               ["+"+fmtEth(w.earned)+" ETH","earned"],[fmtEth(w.contributed)+" ETH","contributed"],
+               [String(w.created.length),"bounties created"],[MONTHS[w.busiest],"busiest month"]];
+  const cols=story?2:3, rows=Math.ceil(stats.length/cols);
+  const gx=pad, gy=H*(story?0.34:0.40), gw=(W-pad*2-(cols-1)*18)/cols, gh=(H*0.44-(rows-1)*18)/rows;
+  stats.forEach(([n,l],i)=>{
+    const x=gx+(i%cols)*(gw+18), y=gy+Math.floor(i/cols)*(gh+18);
+    ctx.fillStyle="rgba(10,4,32,.45)";roundRect(ctx,x,y,gw,gh,20);ctx.fill();
+    ctx.fillStyle="#fff";ctx.font="950 "+Math.min(gw*0.24,W*0.045)+"px system-ui,sans-serif";
+    ctx.fillText(n,x+22,y+gh*0.16,gw-40);
+    ctx.globalAlpha=.85;ctx.font="600 "+(W*0.021)+"px system-ui,sans-serif";
+    ctx.fillText(l,x+22,y+gh*0.16+Math.min(gw*0.24,W*0.045)*1.25,gw-40);ctx.globalAlpha=1;
+  });
+  ctx.font="700 "+(W*0.022)+"px system-ui,sans-serif";
+  ctx.fillText("hdr2804.github.io/poidh-wrapped-2026",pad,H-H*0.075);
+  ctx.textAlign="right";ctx.fillText("bounty #1592",W-pad,H-H*0.075);ctx.textAlign="left";
+}
+function cardBlob(w,W,H){return new Promise(res=>{const cv=document.createElement("canvas");drawCard(cv,w,W,H);cv.toBlob(res,"image/png");});}
+async function downloadCard(w,W,H,name){
+  const blob=await cardBlob(w,W,H);const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
+/* ---------- run ---------- */
+async function run(){
+  const err=$("err");err.style.display="none";
+  const input=$("addr").value.trim();
+  if(!input){err.textContent="Paste a wallet address or ENS name first — or tap an example.";err.style.display="block";return;}
+  $("go").disabled=true;$("loading").style.display="block";
+  $("loadmsg").textContent="Pulling real poidh data…";
+  try{
+    if(ethUsd==null){try{const p=await fetchJson("https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd");ethUsd=p.ethereum.usd;}catch(e){ethUsd=0;}}
+    current=await buildWrap(input);
+    compareData=null;
+    const second=$("addr2").value.trim();
+    if($("compareRow").classList.contains("open")&&second){
+      $("loadmsg").textContent="Pulling the second wallet…";
+      compareData=await buildWrap(second);
+    }
+    renderSlides(current);renderDash(current,compareData);
+    history.replaceState(null,"","?address="+current.address);
+    $("story").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){
+    err.textContent="Couldn't build that wrap: "+e.message;
+    err.style.display="block";
+  }finally{$("go").disabled=false;$("loading").style.display="none";}
+}
+$("go").onclick=run;
+$("addr").addEventListener("keydown",e=>{if(e.key==="Enter")run();});
+$("addr2").addEventListener("keydown",e=>{if(e.key==="Enter")run();});
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("addr").value=b.dataset.ex;run();});
+$("cmpToggle").onclick=()=>{$("compareRow").classList.toggle("open");if($("compareRow").classList.contains("open"))$("addr2").focus();};
+const q=new URLSearchParams(location.search).get("address");
+if(q){$("addr").value=q;run();}
+</script>
+</body>
+</html>
