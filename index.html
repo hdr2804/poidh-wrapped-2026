@@ -163,7 +163,7 @@ footer b{color:var(--ink)}
   <p><b>How the numbers are counted.</b> Data comes live from poidh's public JSON
   (<code>poidh.xyz/account/[address]/data</code>, plus <code>poidh.xyz/[chain]/bounty/[id]/data</code> for won-bounty amounts) — the same records that live onchain.
   Only activity dated in <b>2026 (UTC)</b> on <b>Ethereum mainnet, Arbitrum and Base</b> counts.
-  Claims count by submission date; a win is a claim marked accepted. ETH earned is the full amount of each bounty whose accepted claim is yours;
+  Claims count by submission date; a win is a claim marked accepted. Win rate is wins over all claims submitted, with the decided count shown alongside — pending claims are still in play, not losses. ETH earned is the full amount of each bounty whose accepted claim is yours;
   ETH contributed is your recorded contribution to bounties created in 2026. Wei amounts are summed exactly with BigInt; USD uses the live CoinGecko ETH price when available.
   This page is read-only: it never asks you to connect a wallet, sign anything, or share a key — and it never will.</p>
   <p>Built for <a href="https://poidh.xyz/base/bounty/1592" target="_blank" rel="noopener">poidh bounty #1592 “Build poidh Wrapped 2026”</a> ·
@@ -262,7 +262,7 @@ function renderSlides(w){
     S.push(slide(0,pfp+'<div class="kick">poidh Wrapped 2026</div><div class="big" style="font-size:clamp(38px,10vw,56px)">'+esc(w.name)+',<br>your year in proof 🎁</div><p class="sub">Tap through your 2026 on poidh.</p><p class="mini">'+esc(short(w.address))+(w.score!=null?" · poidh score "+w.score:"")+'</p>'));
     const chainLine=Object.entries(w.chainStats).filter(([,v])=>v.claims).map(([k,v])=>CHAINS[k].name+" "+v.claims).join(" · ");
     S.push(slide(1,'<div class="kick">You showed up</div><div class="big">'+w.claims.length+'</div><p class="sub">claims submitted in 2026'+(w.claims.length===1?"":"")+'.</p><p class="mini">'+esc(chainLine||"")+(w.created.length||w.funded.length?"<br>Plus "+w.created.length+" bount"+(w.created.length===1?"y":"ies")+" created and "+w.funded.length+" funded.":"")+'</p>'));
-    S.push(slide(2,'<div class="kick">And it paid off</div><div class="big">'+w.won.length+'</div><p class="sub">claim'+(w.won.length===1?"":"s")+' won — a '+(w.winRate*100).toFixed(w.winRate*100<10?1:0)+'% win rate.</p><p class="mini">'+(w.bestStreak>1?"Longest winning streak: "+w.bestStreak+" in a row 🔥":"Every win counts. "+w.decided+" of your claims have been decided so far.")+'</p>'));
+    S.push(slide(2,'<div class="kick">And it paid off</div><div class="big">'+w.won.length+'</div><p class="sub">claim'+(w.won.length===1?"":"s")+' won — a '+(w.winRate*100).toFixed(w.winRate*100<10?1:0)+'% win rate.</p><p class="mini">'+(w.bestStreak>1?"Longest winning streak: "+w.bestStreak+" in a row 🔥<br>":"Every win counts.<br>")+w.decided+" of "+w.claims.length+" claims decided so far"+(w.decided<w.claims.length?" — the rest are still in play.":".")+'</p>'));
     S.push(slide(3,'<div class="kick">ETH in, ETH out</div><div class="big eth">+'+fmtEth(w.earned)+' ETH</div><p class="sub">earned from winning claims'+(ethUsd?" ("+usd(w.earned)+")":"")+'.</p><p class="mini">You contributed '+fmtEth(w.contributed)+' ETH'+(ethUsd?" ("+usd(w.contributed)+")":"")+' to bounties in 2026.'+(w.earnedKnown<w.won.length?" ("+(w.won.length-w.earnedKnown)+" win amount(s) couldn't be fetched.)":"")+'</p>'));
     const max=Math.max(1,...w.months.map(m=>m.claims));
     const bars=w.months.map(m=>'<div class="bar'+(m.wins?" win":"")+'" style="height:'+Math.max(3,m.claims/max*100)+'%" title="'+m.claims+' claims, '+m.wins+' wins"></div>').join("");
@@ -332,7 +332,7 @@ function renderDash(w,cmp){
     +stat(w.created.length,"bounties created")
     +stat(w.funded.length,"bounties funded")
     +stat(w.claims.length,"claims submitted")
-    +stat(w.won.length,"claims won 🏆",(w.winRate*100).toFixed(1)+"% win rate")
+    +stat(w.won.length,"claims won 🏆",(w.winRate*100).toFixed(1)+"% win rate · "+w.decided+" of "+w.claims.length+" decided")
     +stat(fmtEth(w.earned),"ETH earned",usd(w.earned))
     +stat(fmtEth(w.contributed),"ETH contributed",usd(w.contributed))
     +stat(MONTHS[w.busiest],"busiest month",w.months[w.busiest].claims+" claims")
